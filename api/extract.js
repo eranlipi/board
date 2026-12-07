@@ -58,14 +58,23 @@ async function askAnthropic(key, model, text) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: 500,
+      // במודלים החדשים יש "חשיבה" שפועלת כברירת מחדל ונספרת בתוך max_tokens.
+      // משאירים מקום, ומבקשים מאמץ נמוך כי זו משימת חילוץ פשוטה.
+      max_tokens: 4000,
+      output_config: { effort: 'low' },
       system: INSTRUCTIONS,
       messages: [{ role: 'user', content: text }],
     }),
   })
   if (!response.ok) throw new Error(`Anthropic ${response.status}: ${await response.text()}`)
   const data = await response.json()
-  return data.content?.[0]?.text || ''
+  if (data.stop_reason === 'refusal') throw new Error(`Anthropic refused: ${JSON.stringify(data.stop_details)}`)
+  if (data.stop_reason === 'max_tokens') throw new Error('Anthropic answer cut off (max_tokens)')
+  // התשובה יכולה להתחיל בבלוק thinking. אוספים רק את בלוקי הטקסט.
+  return (data.content || [])
+    .filter((block) => block.type === 'text')
+    .map((block) => block.text)
+    .join('')
 }
 
 async function askOpenAI(key, model, text) {
