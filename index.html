@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>לוח הזמנות</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1 id="company"></h1>
+        <p class="sub">לוח הזמנות לסדרן</p>
+      </div>
+      <span id="conn" class="chip">בודק חיבור…</span>
+    </header>
+
+    <main>
+      <div id="alert" class="alert" hidden></div>
+
+      <section class="card">
+        <h2>הזמנה חדשה</h2>
+
+        <details id="ai-box">
+          <summary>למתקדמים: להדביק מייל ולחלץ ממנו את הפרטים</summary>
+          <textarea id="email-text" rows="5" placeholder="מדביקים כאן את מייל אישור ההזמנה"></textarea>
+          <button type="button" id="extract-btn" class="secondary">חלץ פרטים</button>
+          <p id="ai-msg" class="hint"></p>
+        </details>
+
+        <form id="new-form">
+          <label>לקוח<input name="customer" required /></label>
+          <label>כתובת איסוף<input name="pickup_address" required /></label>
+          <label>כתובת מסירה<input name="delivery_address" required /></label>
+          <label>תאריך מסירה<input name="delivery_date" type="date" /></label>
+          <label>אסמכתה<input name="reference" /></label>
+          <label class="wide">הערות<input name="notes" /></label>
+          <button type="submit">שמור הזמנה</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>הזמנות <span id="count" class="muted"></span></h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>לקוח</th>
+                <th>איסוף</th>
+                <th>מסירה</th>
+                <th>תאריך</th>
+                <th>אסמכתה</th>
+                <th>סטטוס</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="hint">לחיצה על הסטטוס מקדמת אותו: חדשה › שובצה › נמסרה.</p>
+      </section>
+    </main>
+
+    <footer>
+      גרסה חיה: <code id="version"></code>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
